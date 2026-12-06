@@ -2,6 +2,16 @@
 
 Chunk-level record of what landed and why. `git log` has the file-level detail.
 
+## 2026-12-06 — Pilot-run cleanup
+
+- Removed the stale approved goal left at the repo root after the 11-27 run;
+  its record remains in `notes/goal-2026-11-27.md`.
+- Removed the run's worktree and its merged local branch, and pruned the
+  remote-tracking refs GitHub had already deleted on merge.
+- Fixed `ROADMAP.md`, which listed milestone 5 twice; kept the entry with the
+  description.
+- Brief: brief-2026-11-28-pilot-cleanup.md
+
 ## 2026-11-27 — Documentation refresh and chunk close-out
 
 - Rewrote `AGENTS.md` for the post-workspace repo: the four-part project

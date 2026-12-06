@@ -28,7 +28,6 @@ consume them.
    the `App` trait.
 4. **Snake game TUI app.** ✅ Done — `crates/termsnake` (lib + bin) on the
    alternate screen via the loop; shaped for arcade embedding.
-5. **Video player TUI app.**
 5. **Video player TUI app.** Stretches the loop: fps pacing, alternate-screen
    lifecycle, large-frame performance.
 6. **Screensaver.** Full-terminal, idle-driven variant of the loop.
