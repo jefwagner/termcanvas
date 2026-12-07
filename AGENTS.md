@@ -122,6 +122,11 @@ repo root/
 ├── ROADMAP.md               # crate and milestone plan
 ├── changelog.md             # dated, chunk-level record of what landed
 ├── AGENTS.md                # this file
+├── agentkit.toml            # agent-kit config: the source of truth for
+│                            #   .devcontainer/, which `agentkit render`
+│                            #   generates — never hand-edited
+├── .devcontainer/           # generated from agentkit.toml by
+│                            #   `agentkit render`; never hand-edited
 ├── crates/
 │   ├── termcanvas/          # the canvas library: TerminalCanvas, CharRect,
 │   │   ├── src/             #   pixel buffers, diff renderer, unit tests
@@ -248,8 +253,9 @@ the `pat-setup` skill (on the host); the token lives at
 `~/.config/jef/termcanvas-pat` (mode 600, outside the repo), bind-mounted in at
 the same relative path.
 
-`git-askpass.sh` (tracked, repo root) reads it at call time; `devcontainer.json`
-sets `GIT_ASKPASS`, `GIT_TERMINAL_PROMPT=0`, and `GIT_SSH_COMMAND=/bin/false`.
+`.devcontainer/git-askpass.sh` (generated) reads it at call time;
+`devcontainer.json` points `GIT_ASKPASS` at it and sets
+`GIT_TERMINAL_PROMPT=0` and `GIT_SSH_COMMAND=/bin/false`.
 The remote is already HTTPS (`https://github.com/jefwagner/termcanvas.git`), so
 the token is genuinely used.
 

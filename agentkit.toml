@@ -1,0 +1,9 @@
+# termcanvas's agent-kit config. This file is the source of truth for
+# .devcontainer/, which `agentkit render` generates and nobody hand-edits.
+
+name = "termcanvas"
+profile = "project"
+agents = ["pi", "claude"]
+extras = ["rust"]
+unsupervised = true
+wiki = true

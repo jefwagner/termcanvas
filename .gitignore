@@ -7,3 +7,7 @@
 # session-scoped planning file, rewritten each session (see AGENTS.md);
 # persistent planning lives in ROADMAP.md and backlog.md
 /todo.md
+
+# pi session transcripts; the container's PI_CODING_AGENT_SESSION_DIR points
+# here (see .devcontainer/devcontainer.json)
+/.pi-sessions/
