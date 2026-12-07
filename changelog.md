@@ -2,6 +2,25 @@
 
 Chunk-level record of what landed and why. `git log` has the file-level detail.
 
+## 2026-12-07 — agent-kit migration wave 2: rendered container
+
+- Moved termcanvas's container from its hand-written `.devcontainer/` onto
+  agent-kit's: `agentkit.toml` is now the source of truth and the
+  `.devcontainer/` pair is generated from it, with the base image the only
+  intended change. Agents are `pi` and `claude` — the brief kept the agents
+  as found and noted claude as a one-line change later; we took it inside
+  the migration instead.
+- The root `git-askpass.sh` is gone in favour of the generated
+  `.devcontainer/git-askpass.sh`, `AGENTS.md` points at the new path and
+  says the directory is never hand-edited, and `.pi-sessions/` is ignored
+  now that pi's transcripts land in the repo.
+- Checked the rebuilt container from inside and recorded it in
+  `notes/container-check-2026-12-06.md`: the umask fix landed (`0022`,
+  644/755), the wiki is still read-only, nothing it needs came from the
+  old Dockerfile, and `ssh`/`rsync` are absent rather than purged. `cargo
+  test` and `cargo clippy` pass.
+- Brief: brief-2026-12-06-migrate-hand-moved.md
+
 ## 2026-12-06 — Pilot-run cleanup
 
 - Removed the stale approved goal left at the repo root after the 11-27 run;
