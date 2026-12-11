@@ -213,8 +213,10 @@ usage) or the commit body (if they're local to the task).
 
 ## Containment
 
-**Work inside the devcontainer.** Open this repo in a devcontainer (VS Code
-"Reopen in Container", or `devcontainer up`) and run agent sessions there.
+**Work inside the devcontainer.** Start it from the host with `agentkit up`
+(not `devcontainer up` or VS Code's "Reopen in Container", which the generated
+config refuses), enter it with `agentkit shell`, and run agent sessions there
+(`agentkit shell -- claude` or `agentkit shell -- pi`).
 Built and verified: no `ssh` binary, `~/wiki/` reads, and git authentication
 all confirmed inside the container before first use.
 
@@ -270,6 +272,13 @@ say so rather than working around it.
 - Work goes on `agent/<short-desc>` branches. Never commit to `main` or `dev`
   directly from an agent session.
 - Unattended work always runs in a worktree (the `unsupervised-run` skill).
+- **jef's host clone.** On the host, jef does his own git and test work in a
+  separate clone, `~/src/termcanvas`, never in this working tree
+  (`~/projects/termcanvas`), which the container can write. Agent work reaches
+  his clone only as a pushed branch he has reviewed. So nothing in `.git/` here
+  (hooks, config) ever runs on the host, and a change is "done" when it is
+  pushed, not when it is in this working tree. Why: agent-kit's `SECURITY.md`,
+  "jef's host practice".
 
 ### Residual risk — the honest remainder
 
