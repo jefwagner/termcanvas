@@ -2,6 +2,26 @@
 
 Chunk-level record of what landed and why. `git log` has the file-level detail.
 
+## 2026-12-11 — Re-render for `agentkit up` and the installed kit
+
+- Re-rendered `.devcontainer/` at kit `51afd23`, the first repo of
+  control's re-render wave. The diff held only the brief's changes:
+  the instructions and skills mounts now come from the installed kit
+  (`~/.local/share/agent-kit/`), `SHELL=/bin/bash`, the askpass comment
+  names the PAT's real scope, and `initializeCommand` refuses a plain
+  `devcontainer up`. `agentkit.toml` is unchanged.
+- The container now starts with `agentkit up` and is entered with
+  `agentkit shell`; `AGENTS.md` says so, and its Branches section records
+  that jef works on the host in a separate clone, `~/src/termcanvas`,
+  never in this working tree.
+- Checked the new container from inside and recorded it in
+  `notes/container-check-2026-12-11.md`: bash shell, kit mounts `ro` from
+  the installed kit, umask `0022`, the wiki read-only, HTTPS push, Claude
+  still signed in, the outbox writable, `cargo test` and `cargo clippy`
+  pass. jef confirmed the guard: a plain `devcontainer up` stops with
+  "start this container with `agentkit up`".
+- Brief: brief-2026-12-11-rerender-wave.md
+
 ## 2026-12-07 — agent-kit migration wave 2: rendered container
 
 - Moved termcanvas's container from its hand-written `.devcontainer/` onto
