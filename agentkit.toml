@@ -4,6 +4,6 @@
 name = "termcanvas"
 profile = "project"
 agents = ["pi", "claude"]
-extras = ["rust"]
+extras = ["rust", "gh"]
 unsupervised = true
 wiki = true
